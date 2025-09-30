@@ -19,7 +19,7 @@ function TaskItem({ task }: TaskItemProps) {
           {task.isDone ? 'Desfazer' : 'Concluir'}
         </button>
         <button onClick={() => toggleTaskFavorite(task.id)}>
-          {task.isFavorite ? '★' : '☆'}
+          {task.isFavorite ? '❤️' : '🖤'}
         </button>
       </div>
     </li>
