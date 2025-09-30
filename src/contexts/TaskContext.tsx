@@ -1,4 +1,4 @@
-import { createContext, useState, useContext, useEffect, type ReactNode} from 'react';
+import { createContext, useState, useContext, type ReactNode} from 'react';
 
 // 1. Definindo a interface de uma tarefa
 export interface Task {
@@ -11,9 +11,6 @@ export interface Task {
 // 2. Definindo o que nosso contexto irá fornecer
 interface TaskContextType {
     tasks: Task[];
-    // Bônus: Adicionando notificação ao contexto
-    notification: string;
-    // fim do bônus
     addTask: (text: string) => void;
     toggleTaskDone: (id: number) => void;
     toggleTaskFavorite: (id: number) => void;
@@ -25,21 +22,6 @@ const TaskContext = createContext<TaskContextType | undefined>(undefined);
 // 4. Criando o "Provedor" do Contexto
 export const TaskProvider = ({ children }: { children: ReactNode }) => {
     const [tasks, setTasks] = useState<Task[]>([]);
-
-    // Bônus: Estado para a notificação e efeito para limpar a notificação após um tempo
-    const [notification, setNotification] = useState('');
-
-    useEffect(() => {
-        console.log('Notification changed:', notification); // Log para depuração
-        if (notification) {
-            const timer = setTimeout(() => {
-                setNotification('');
-            }, 3000); // A notificação some após 3 segundos 
-            return () => clearTimeout(timer);
-        }
-    }, [notification]);
-
-    // fim do bônus
 
     // Funções para manipular as tarefas
 
@@ -69,9 +51,6 @@ export const TaskProvider = ({ children }: { children: ReactNode }) => {
                 if (task.id === id) {
                     if (!task.isFavorite) {
                         taskText = task.text;
-                        // Bônus: Definindo a notificação quando uma tarefa é marcada como favorita
-                        setNotification(`Tarefa "${taskText}" adicionada aos favoritos!`);
-                        // fim do bônus
                     }
                     return { ...task, isFavorite: !task.isFavorite };
                 }
@@ -81,7 +60,7 @@ export const TaskProvider = ({ children }: { children: ReactNode }) => {
     };
 
     return (
-        <TaskContext.Provider value={{ tasks, notification, addTask, toggleTaskDone, toggleTaskFavorite }}>
+        <TaskContext.Provider value={{ tasks, addTask, toggleTaskDone, toggleTaskFavorite }}>
             {children}
         </TaskContext.Provider>
     );
