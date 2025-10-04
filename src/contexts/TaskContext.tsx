@@ -44,18 +44,10 @@ export const TaskProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const toggleTaskFavorite = (id: number) => {
-        let taskText = '';
-        
         setTasks(prevTasks =>
-            prevTasks.map(task => {
-                if (task.id === id) {
-                    if (!task.isFavorite) {
-                        taskText = task.text;
-                    }
-                    return { ...task, isFavorite: !task.isFavorite };
-                }
-                return task;
-            })
+            prevTasks.map(task =>
+                task.id === id ? { ...task, isFavorite: !task.isFavorite } : task
+            )
         );
     };
 
